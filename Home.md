@@ -34,7 +34,7 @@ Inside this folder you will find the XML file corresponding to the newly created
 
  * **Create new tree**
 
-https://github.com/MathildeFogPerez/ancestree/blob/master/snapshot2.png
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/snapshot2.png)
 
 
 AncesTree allows the user to display an Ig lineage tree constructed with Dnaml from Phylip package version 3.69.
