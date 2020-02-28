@@ -1,10 +1,10 @@
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/icon3_small_2.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/icon3_small_2.png)
 **AncesTree: a Dnaml immunoglobulin lineage tree visualizer**
 
 AncesTree is a Graphic User Interface (GUI) that displays immunoglobulin lineage tree processed by Dnaml from PHYLIP package (version 3.69). The recontructed trees represent genealogic trees from unmutated common ancestor (UCA) to mutated immunoglobulin (Ig) sequences. AncesTree is distributed as a cross-platform application (jar file) that can run under Windows, Linux and Mac OS.
 
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/snapshot1_bis.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot1_bis.png)
 
 
 **1. AncesTree installation**
@@ -34,7 +34,7 @@ Inside this folder you will find the XML file corresponding to the newly created
 
  * **Create new tree**
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/snapshot2.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot2.png)
 
 
 AncesTree allows the user to display an Ig lineage tree constructed with Dnaml from Phylip package version 3.69.
@@ -53,7 +53,7 @@ AncesTree allows the user to display an Ig lineage tree constructed with Dnaml f
 The IMGT data are stored in a fasta file:
 
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/snapshot3.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot3.png)
  
 The numbers that follow the UCA ID correspond to: nucleotide end position of FR1, nucleotide end position of CDR1, nucleotide end position of FR2, nucleotide end position of CDR2, nucleotide end position of FR3 and nucleotide end position of CDR3. Each position is separated by a space. 
 The sequence is in IMGT format including gaps.
@@ -73,7 +73,7 @@ Some examples of input data can be found in the 'AncesTree_input_files' folder (
 Some comments and the EC50 value can be added to the node features, see figure 4.
 If some comments are added, you can "Save tree" under "Menu".
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/snapshot4_bis.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot4_bis.png)
 
 * To get the information about the mutations between each node, you have to click on the number of nucleotide mutations (the number of amino acid mutations is in brackets).
 
@@ -84,7 +84,7 @@ Some mutations are highlighted in yellow; it means that these mutations' positio
 
     In order to show more clearly the mutation(s), the rest of the tree is faded (this option can be turned off under "Menu").
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/snapshot5_bis.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot5_bis.png)
 
 
 **4. Ig sequences alignment**
@@ -99,18 +99,18 @@ A dot means that the nucleotide is identical to the UCA.
 * **Amino acid by highlighting mode**: the mutated amino acids are shown in grey in the UCA sequence and in red in the other sequences. The positions of the amino acids correspond to the Kabat numbering (Abnum website, internet connection needed).
 
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/Alignment_snapshot1.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/Alignment_snapshot1.png)
 
 For all the modes, you have the possibility to select/unselect a position or an entire region: each FR/CDR region is a click-able button.
 Under the "show" menu, each sequence can be selected/unselected.
 Once you wish to export your alignment as an image: PNG or EPS format, go under the "Export" menu.
 In order to have an overview of the mutations over the entire sequence, go under "Export"->"Mutations map".
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/Alignment_snapshot2.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/Alignment_snapshot2.png)
 
 If you wish to display only the CDR regions for example, first unselect the FR regions and then go to "Export"->"Shrink image".
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/Alignment_snapshot3.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/Alignment_snapshot3.png)
 
 **5. BASELINe data**
 
@@ -128,9 +128,9 @@ Run the analysis and finally click on the link "Download results" and save the f
 Go back to AncesTree, under "Menu"->"Load BASELINe data", load the output file of BASELINe. The result of all sequences combined appears on the right corner.
 Note that we display the p value of the CDR/FR regions, and not the sigma value like it is on the BASELINe website. The code coloring (based on the p value) is the same.
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/BASELINe_snapshot1_bis.png)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/BASELINe_snapshot1_bis.png)
 
-![](https://github.com/MathildeFogPerez/ancestree/blob/master/BASELINe_Legend.jpg)
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/BASELINe_Legend.jpg)
 
 Click the link below 'P value'  ("Click here to get score for each sequence") to have the p value for each sequence.
 Each sequence can be selected/unselected under the "Show" menu and this table can be exported into EPS or PNG format.
