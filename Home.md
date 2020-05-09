@@ -147,7 +147,7 @@ In the Dowloads section you will find two clonal lineages with their related fil
 
 **7. AncesTree video tutorial**
 
-See AncesTree_tuto.mp4 in the Downloads section .
+See ancestree_tuto.mp4 in the Downloads section .
     
 
 **8. Contact**
