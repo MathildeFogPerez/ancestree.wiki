@@ -1,7 +1,7 @@
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/icon3_small_2.png)
-**AncesTree: a Dnaml immunoglobulin lineage tree visualizer**
+**AncesTree: an immunoglobulin lineage tree visualizer**
 
-AncesTree is a Graphic User Interface (GUI) that displays immunoglobulin lineage tree processed by Dnaml from PHYLIP package (version 3.69). The recontructed trees represent genealogic trees from unmutated common ancestor (UCA) to mutated immunoglobulin (Ig) sequences. AncesTree is distributed as a cross-platform application (jar file) that can run under Windows, Linux and Mac OS.
+AncesTree is a Graphic User Interface (GUI) that displays immunoglobulin lineage tree processed either by Dnaml from PHYLIP package (version 3.69) or by IgPhyML (Hoehn, 2019). The recontructed trees represent genealogic trees from unmutated common ancestor (UCA) to mutated immunoglobulin (Ig) sequences. AncesTree is distributed as a cross-platform application (jar file) that can run under Windows, Linux and Mac OS.
 
 
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot1_bis.png)
@@ -32,7 +32,7 @@ Inside this folder you will find the XML file corresponding to the newly created
 
 **2. AncesTree input files and options**
 
- * **Create new tree**
+ * **Create new tree with dnaml**
 
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot2.png)
 
@@ -62,6 +62,20 @@ All this information can be found using [IMGT/V-QUEST](http://www.imgt.org/IMGT_
 
 
 Some examples of input data can be found in the 'AncesTree_input_files' folder (cf Examples.zip).
+
+ * **Create new tree with IgPhyML**
+
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshotIgPhyML.png)
+
+AncesTree allows the user to display an Ig lineage tree that was pre-processed by Change-O (Gupta, 2015) from the Immcantation framework (https://immcantation.readthedocs.io/en/stable/) followed by IgPhyML (Hoehn, 2019).
+
+Change-O performs high throughput analyses of Ig sequences following alignment analysis against germline reference. It includes tools for standardizing the output of alignment software, clonal assignment, germline reconstruction, and basic database manipulation. IgPhyML is a program designed to build phylogenetic trees and test evolutionary hypotheses regarding B cell affinity maturation. It implements codon substitution models designed that incorporate unique features of somatic hypermutation and allow for parameter estimation across lineages to characterize entire repertoires. For documentation, see [https://igphyml.readthedocs.io](https://igphyml.readthedocs.io).
+
+AncesTree will take in input 3 files:
+
+* **A change-O output file in [AIRR format]**(https://docs.airr-community.org/en/latest/datarep/rearrangements.html) where the Ig sequences were previously annotated using IMGT/HighV-QUEST (Alamyar, 2010) or IgBlast (Ye, 2013), clustered by clone and with germlines inferred for each clone.
+
+* 
 
  * **Load tree**
 
@@ -159,6 +173,8 @@ We hope you find AncesTree user-friendly and easy to use. However, we encourage 
 
 Felsenstein, J. PHYLIP - phylogeny inference package (version 3.2). Cladistics 1989;5:164-166.
 
+Hoehn, KB, Vander Heiden, JA, Zhou JQ, Lunter, G, Pybus, OG, & Kleinstein SH. Repertoire-wide phylogenetic models of B cell molecular evolution reveal evolutionary signatures of aging and vaccination. Proceedings of the National Academy of Sciences, 116(45), 22664-22672.
+
 Sievers, F. and Higgins, D.G. Clustal omega. Curr Protoc Bioinformatics 2014;48:3.13.11-16.
 
 Kepler, T.B. Reconstructing a B-cell clonal lineage. I. Statistical inference of unobserved ancestors. F1000Res 2013;2:103.
@@ -168,6 +184,12 @@ Kepler, T.B., et al. Reconstructing a B-Cell Clonal Lineage. II. Mutation, Selec
 Lefranc, M.P., et al. IMGT(R), the international ImMunoGeneTics information system(R) 25 years on. Nucleic Acids Res 2015;43(Database issue):D413-422.
 
 Brochet, X., Lefranc, M.P. and Giudicelli, V. IMGT/V-QUEST: the highly customized and integrated system for IG and TR standardized V-J and V-D-J sequence analysis. Nucleic Acids Res 2008;36(Web Server issue):W503-508.
+
+Gupta NT*, Vander Heiden JA*, Uduman M, Gadala-Maria D, Yaari G, Kleinstein SH. Change-O: a toolkit for analyzing large-scale B cell immunoglobulin repertoire sequencing data. Bioinformatics 2015.
+
+Alamyar, E. et al., IMGT/HighV-QUEST: A High-Throughput System and Web Portal for the Analysis of Rearranged Nucleotide Sequences of Antigen Receptors, JOBIM 2010, Paper 63 (2010).
+
+Ye J, Ma N, Madden TL, Ostell JM. IgBLAST: an immunoglobulin variable domain sequence analysis tool. Nucleic Acids Res. 2013 Jul;41(Web Server issue):W34-40.
 
 Abhinandan, K.R. and Martin, A.C. Analysis and improvements to Kabat and structurally correct numbering of antibody variable domains. Mol Immunol 2008;45(14):3832-3839.
 
