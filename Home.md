@@ -73,7 +73,7 @@ Change-O performs high throughput analyses of Ig sequences following alignment a
 
 AncesTree will take in input 3 files:
 
-* **A change-O output file in [AIRR format]**(https://docs.airr-community.org/en/latest/datarep/rearrangements.html) where the Ig sequences were previously annotated using IMGT/HighV-QUEST (Alamyar, 2010) or IgBlast (Ye, 2013), clustered by clone and with germlines inferred for each clone.
+* **A change-O output file in ** [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html) where the Ig sequences were previously annotated using IMGT/HighV-QUEST (Alamyar, 2010) or IgBlast (Ye, 2013), clustered by clone and with germlines inferred for each clone.
 
 * 
 
