@@ -73,9 +73,15 @@ Change-O performs high throughput analyses of Ig sequences following alignment a
 
 AncesTree will take in input 3 files:
 
-**- A change-O output file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html) where the Ig sequences were previously annotated using IMGT/HighV-QUEST (Alamyar, 2010) or IgBlast (Ye, 2013), clustered by clone and with germlines inferred for each clone.
+**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). The Ig sequences were previously annotated using IMGT/HighV-QUEST (Alamyar, 2010) or IgBlast (Ye, 2013), filtered, clustered by clone and with germlines inferred for each clone.
 
- 
+**- A IgPhyML file** that contains inferred trees from the clones present in Change-O file, trees are stored in newick format. Of note IgPhyML must be run with the **--asr option** in order to produce the fasta file with the reconstructed sequences.
+
+**- A fasta file with the reconstructed intermediate sequences**. This file contains the Branch Point (BP) sequences and the UCA of each clone id that was processed by IgPhyML.
+
+Once the user selects the Change-O file in AIRR format, and the IgPhyML file (the fasta file with reconstructed intermediate sequences will be automatically selected since it has the same prefix name that the IgPhyML file), he will be prompted to select which clone id he want to display in AncesTree.
+
+![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshotIgPhyML_2.png)
 
  * **Load tree**
 
