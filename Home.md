@@ -1,7 +1,7 @@
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/icon3_small_2.png)
 **AncesTree: an immunoglobulin lineage tree visualizer**
 
-AncesTree is a Graphic User Interface (GUI) that displays immunoglobulin lineage tree processed either by Dnaml from PHYLIP package (version 3.69) or by IgPhyML (Hoehn, 2019). The recontructed trees represent genealogic trees from unmutated common ancestor (UCA) to mutated immunoglobulin (Ig) sequences. AncesTree is distributed as a cross-platform application (jar file) that can run under Windows, Linux and Mac OS.
+AncesTree is a Graphic User Interface (GUI) that displays immunoglobulin lineage tree processed either by Dnaml from PHYLIP package (version 3.69) or by IgPhyML (Hoehn, et al., 2019). The recontructed trees represent genealogic trees from unmutated common ancestor (UCA) to mutated immunoglobulin (Ig) sequences. AncesTree is distributed as a cross-platform application (jar file) that can run under Windows, Linux and Mac OS.
 
 
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshot1_bis.png)
@@ -67,13 +67,13 @@ Some examples of input data can be found in the 'AncesTree_input_files' folder (
 
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshotIgPhyML.png)
 
-AncesTree allows the user to display an Ig lineage tree that was pre-processed by Change-O (Gupta, 2015) from the Immcantation framework (https://immcantation.readthedocs.io/en/stable/) followed by IgPhyML (Hoehn, 2019).
+AncesTree allows the user to display an Ig lineage tree that was pre-processed by Change-O (Gupta, 2015) from the Immcantation framework (https://immcantation.readthedocs.io/en/stable/) followed by IgPhyML (Hoehn, et al., 2019).
 
 Change-O performs high throughput analyses of Ig sequences following alignment analysis against germline reference. It includes tools for standardizing the output of alignment software, clonal assignment, germline reconstruction, and basic database manipulation. IgPhyML is a program designed to build phylogenetic trees and test evolutionary hypotheses regarding B cell affinity maturation. It implements codon substitution models designed that incorporate unique features of somatic hypermutation and allow for parameter estimation across lineages to characterize entire repertoires. For documentation, see [https://igphyml.readthedocs.io](https://igphyml.readthedocs.io).
 
 AncesTree will take in input 3 files:
 
-**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data can be processed by following immcantation workflow. Change-O is used to do V(D)J reference alignment standardization after annotation using IMGT/HighV-QUEST (Alamyar, 2010) or IgBlast (Ye, 2013), the sequences are filtered, clustered by clone and the related germlines are inferred for each clone.
+**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data can be processed by following immcantation workflow. Change-O is used to do V(D)J reference alignment standardization after annotation using IMGT/HighV-QUEST (Alamyar, et al., 2010) or IgBlast (Ye, et al., 2013), the sequences are filtered, clustered by clone and the related germlines are inferred for each clone.
 
 **- An IgPhyML file** that contains inferred trees from the clones processed in Change-O file, trees are stored in newick format. Of note, IgPhyML must be run with the **--asr option** in order to produce the fasta file with the reconstructed sequences.
 
@@ -159,10 +159,13 @@ Each sequence can be selected/unselected under the "Show" menu and this table ca
 
 **6. Examples**
 
-In the Dowloads section you will find two clonal lineages with their related files for Dnaml, BASELINe and AncesTree processing:
+In the 'examples' folder, you will find two clonal lineages with their related files for Dnaml, BASELINe and AncesTree processing:
 
 - clone9 (Pappas, et al., 2014)
-- cloneNGS (DeKosky, et al., 2016) 
+- clone study_case (Goodwin, et al., 2018)
+
+And also a dataset processed by Change-O and IgPhyML:
+- IgPhyML clones (DeKosky, et al., 2016. [SRX1651540](https://www.ncbi.nlm.nih.gov/sra/SRX1651540[accn]))  
     
 
 **7. AncesTree video tutorial**
@@ -205,4 +208,6 @@ Yaari, G., et al. Models of somatic hypermutation targeting and substitution bas
 
 Pappas, L. et al. Rapid development of broadly influenza neutralizing antibodies through redundant mutations. Nature 516, 418–422 (2014).
 
-DeKosky, B.J., et al. Large-scale sequence and structural comparisons of human naive and antigen-experienced antibody repertoires. Proc Natl Acad Sci U S A 2016;113(19):E2636-2645.
+Goodwin E, Gilman MSA, Wrapp D, Chen M, Ngwuta JO, Moin SM, et al. Infants Infected with Respiratory Syncytial Virus Generate Potent Neutralizing Antibodies that Lack Somatic Hypermutation. Immunity. 2018;48(2):339-49.e5.
+
+DeKosky BJ, Lungu OI, Park D, Johnson EL, Charab W, Chrysostomou C, Kuroda D, Ellington AD, Ippolito GC, Gray JJ, Georgiou G. Large-scale sequence and structural comparisons of human naive and antigen-experienced antibody repertoires. Proc Natl Acad Sci U S A. 2016 May 10;113(19):E2636-45.
