@@ -67,11 +67,11 @@ Some examples of input data can be found in the 'AncesTree_input_files' folder (
 
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshotIgPhyML.png)
 
-AncesTree allows the user to display an Ig lineage tree that was pre-processed by Change-O (Gupta, 2015) from the Immcantation framework (https://immcantation.readthedocs.io/en/stable/) followed by IgPhyML (Hoehn, et al., 2019).
+AncesTree allows the user to display an Ig lineage tree that was made by IgPhyML (Hoehn, et al., 2019). RepSeq data are  pre-processed by Change-O (Gupta, 2015) from the Immcantation framework (https://immcantation.readthedocs.io/en/stable/) and followed by IgPhyML.
 
 Change-O performs high throughput analyses of Ig sequences following alignment analysis against germline reference. It includes tools for standardizing the output of alignment software, clonal assignment, germline reconstruction, and basic database manipulation. IgPhyML is a program designed to build phylogenetic trees and test evolutionary hypotheses regarding B cell affinity maturation. It implements codon substitution models designed that incorporate unique features of somatic hypermutation and allow for parameter estimation across lineages to characterize entire repertoires. For documentation, see [https://igphyml.readthedocs.io](https://igphyml.readthedocs.io).
 
-AncesTree will take in input 3 files:
+AncesTree will take in input three files:
 
 **- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data can be processed by following immcantation workflow. Change-O is used to do V(D)J reference alignment standardization after annotation using IMGT/HighV-QUEST (Alamyar, et al., 2010) or IgBlast (Ye, et al., 2013), the sequences are filtered, clustered by clone and the related germlines are inferred for each clone.
 
