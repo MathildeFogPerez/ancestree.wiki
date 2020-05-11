@@ -170,7 +170,7 @@ You will also find a dataset processed by Change-O and IgPhyML:
 
 **7. AncesTree video tutorial**
 
-See [ancestree_tuto video](https://www.youtube.com/watch?v=KCMq51H1PV4).
+See [AncesTree tutorial video](https://youtu.be/i2ooM1eLnBk).
     
 
 **8. Contact**
