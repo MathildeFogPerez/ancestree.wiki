@@ -134,7 +134,7 @@ If you wish to display only the CDR regions for example, first unselect the FR r
 
 **5. BASELINe data**
 
-If the IMGT data were loaded, the "Load BASELINe data" feature is enabled under "Menu".
+If the IMGT data were loaded with the dnaml file or if the tree is made from IgPhyML, the "Load BASELINe data" feature is enabled under "Menu".
 
 BASELINe estimates positive and negative selection from immunoglobuline sequences, it is developed by the Kleinstein lab (Yaari, et al., 2012).
 
@@ -164,13 +164,13 @@ In the 'examples' folder, you will find two clonal lineages with their related f
 - clone9 (Pappas, et al., 2014)
 - clone study_case (Goodwin, et al., 2018)
 
-And also a dataset processed by Change-O and IgPhyML:
+You will also find a dataset processed by Change-O and IgPhyML:
 - IgPhyML clones (DeKosky, et al., 2016. [SRX1651540](https://www.ncbi.nlm.nih.gov/sra/SRX1651540[accn]))  
     
 
 **7. AncesTree video tutorial**
 
-See ancestree_tuto.mp4 in the Downloads section .
+See [ancestree_tuto video](https://www.youtube.com/watch?v=KCMq51H1PV4).
     
 
 **8. Contact**
