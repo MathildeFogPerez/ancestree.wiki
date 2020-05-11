@@ -73,7 +73,7 @@ Change-O performs high throughput analyses of Ig sequences following alignment a
 
 AncesTree will take in input three files:
 
-**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data can be processed by following immcantation workflow. Change-O is used to do V(D)J reference alignment standardization after annotation using IMGT/HighV-QUEST (Alamyar, et al., 2010) or IgBlast (Ye, et al., 2013), the sequences are filtered, clustered by clone and the related germlines are inferred for each clone.
+**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data are processed using immcantation workflow (https://immcantation.readthedocs.io/en/stable/). Sequences are first annotated using IMGT/HighV-QUEST (Alamyar, et al., 2010) or IgBlast (Ye, et al., 2013). Change-O will do a V(D)J reference alignment, sequences are filtered, clustered by clone and the related germlines are inferred for each clone. Finally the file is converted into AIRR format.
 
 **- An IgPhyML file** that contains inferred trees from the clones processed in Change-O file, trees are stored in newick format. Of note, IgPhyML must be run with the **--asr option** in order to produce the fasta file with the reconstructed sequences.
 
