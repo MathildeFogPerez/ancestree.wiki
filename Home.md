@@ -119,7 +119,7 @@ Once the user has selected the Change-O file in AIRR format, and the IgPhyML fil
 
 **3. Interaction with phylogenic tree**
 
-* Once the tree is displayed in the GUI, each node is clickable (immunoglobulin or branch point). This will give its DNA sequence or its protein sequence. Comments and EC50 value(s) can be added to the node features, see Figure 4.
+* Once the tree is displayed in the GUI, each node is clickable (immunoglobulin or branch point). This will give its DNA sequence or its protein sequence. Comments and EC50 value(s) can be added to the node features.
 Of note, the user can enter several EC50 values corresponding to different Antigens. In this case, the code coloring of the EC50 will correspond to the order of antigens (red for first antigen, blue for second antigen...).
 If comments/EC50 values are added, you can "Save tree" under "Menu".
 
@@ -130,7 +130,7 @@ If comments/EC50 values are added, you can "Save tree" under "Menu".
     If the IMGT data related to the user data set were loaded or if the tree is made from IgPhyML, AncesTree will show the mutations positions into the CDR/FR regions. For each region, the ratio R/S: number of non-silent mutations / number of silent mutations will be shown. Each mutation is surrounded either by a green color (silent mutation) or by a red color (non-silent mutation).
 Some mutations are highlighted in yellow; it means that these mutations' positions are shared elsewhere in the tree.
 
-    When the user click on a specific mutation (i.e.: position 72, T->C), AncesTree will show between which nodes the mutation occurs. In addition, it will display the amino acid position and the amino acid mutation related to it, see Figure 6. AncesTree uses the Kabat numbering using [Abnum website](http://www.bioinf.org.uk/abs/abnum/). If no internet connection is available, AncesTree will display the absolute position of the amino acids.
+    When the user click on a specific mutation (i.e.: position 72, T->C), AncesTree will show between which nodes the mutation occurs. In addition, it will display the amino acid position and the amino acid mutation related to it. AncesTree uses the Kabat numbering using [Abnum website](http://www.bioinf.org.uk/abs/abnum/). If no internet connection is available, AncesTree will display the absolute position of the amino acids.
 
     To highlight the mutation(s), the rest of the tree is faded (this option can be turned off under "Menu").
 
