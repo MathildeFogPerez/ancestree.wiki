@@ -71,33 +71,46 @@ AncesTree allows the user to display an Ig lineage tree that was made by IgPhyML
 
 Change-O performs high throughput analyses of Ig sequences following alignment analysis against germline reference. It includes tools for standardizing the output of alignment software, clonal assignment, germline reconstruction, and basic database manipulation. IgPhyML is a program designed to build phylogenetic trees and test evolutionary hypotheses regarding B cell affinity maturation. It implements codon substitution models designed that incorporate unique features of somatic hypermutation and allow for parameter estimation across lineages to characterize entire repertoires. For documentation, see [https://igphyml.readthedocs.io](https://igphyml.readthedocs.io).
 
-Here an example of command lines with RepSeq data (heavy chain) coming from [SRX1651540](https://www.ncbi.nlm.nih.gov/sra/SRX1651540[accn]).
-After trimming reads (e.g. with trim_galore) and annotating the sequences using IMGT/HighV-QUEST (Alamyar, et al., 2010), the change-o command lines applied:
-```
-#The docker image of the development version of immcantation must be used to run IgPhyML with the --asr option
-docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
-
-MakeDb.py imgt -i heavy_donor1.txz -s heavy_forIMGT.fasta --regions --scores
-
-ParseDb.py select -d heavy_donor1_imgt_db-pass.tab -f FUNCTIONAL -u T
-
-DefineClones.py -d heavy_donor1_imgt_db-pass_parse-select.tab --act set --model ham --norm len --dist 0.15
-
-CreateGermlines.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass.tab  -g dmask -r /data/imgt/imgt_gapped_ref/human/IMGT_Human_IGV.fasta /data/imgt/imgt_gapped_ref/human/IMGT_Human_IGD.fasta /data/imgt/imgt_gapped_ref/human/IMGT_Human_IGJ.fasta
-
-ConvertDb.py airr -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab
-
-BuildTrees.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab --sample 5000 --outname clones_sample5000_seqMini10 --igphyml --asr 0.1 --nproc 10 --collapse --clean all --minseq 10`
-
-```
-
 AncesTree will take in input three files:
 
-**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data are processed using immcantation workflow (https://immcantation.readthedocs.io/en/stable/). Sequences are first annotated using IMGT/HighV-QUEST or IgBlast (Ye, et al., 2013). Change-O will do a V(D)J reference alignment, sequences are filtered, clustered by clone and the related germlines are inferred for each clone. Finally the file is converted into AIRR format.
+**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data are processed using immcantation workflow (https://immcantation.readthedocs.io/en/stable/). Raw reads are first processed (quality control, primer masking, barcodes ...) and then annotated using IMGT/HighV-QUEST(Alamyar, et al., 2010) or IgBlast (Ye, et al., 2013). Change-O will do a V(D)J reference alignment, cluster Ig sequences by clone and infer the germlines for each clone. Finally the file is converted into AIRR format.
 
 **- An IgPhyML file** that contains inferred trees from the clones processed in Change-O file, trees are stored in newick format. Of note, IgPhyML must be run with the **--asr option** in order to produce the fasta file with the reconstructed sequences.
 
 **- A fasta file with the reconstructed intermediate sequences**. This file contains the Branch Point (BP) sequences and the UCA of each clone id that was processed by IgPhyML.
+
+Here an example of command lines with RepSeq data (heavy chain) coming from [SRX1651540](https://www.ncbi.nlm.nih.gov/sra/SRX1651540[accn]).
+After trimming reads (e.g. with trim_galore) and annotating the sequences using IMGT/HighV-QUEST, change-o can be run as following:
+
+```
+#The docker image of the development version of immcantation must be used to run IgPhyML with the --asr option
+docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
+
+#Sequences were annotated with IMGT, IgBlast can be used instead.
+MakeDb.py imgt -i heavy_donor1.txz -s heavy_forIMGT.fasta --extended
+
+#Keep only productive sequences
+ParseDb.py select -d heavy_donor1_imgt_db-pass.tab -f productive -u T
+
+#Cluster sequences by clone
+DefineClones.py -d heavy_donor1_imgt_db-pass_parse-select.tab --act set --model ham --norm len --dist 0.15
+
+#Create germline for each clone
+CreateGermlines.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass.tab  --cloned -g dmask -r\
+/data/imgt/imgt_gapped_ref/human/IMGT_Human_IGV.fasta \
+/data/imgt/imgt_gapped_ref/human/IMGT_Human_IGD.fasta \
+/data/imgt/imgt_gapped_ref/human/IMGT_Human_IGJ.fasta
+
+#Convert tab file into AIRR format
+ConvertDb.py airr -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab
+
+#Run IgPhyML by subsampling the dataset (5000) and keep only clone with minimum 10 sequences,
+#after collapsing the identical sequences (--collapse). --asr 0.1 option will replace IUPAC code 
+#in the BP sequences with the most probable nucleotide (range from 0 to 1).
+BuildTrees.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab --sample 5000 \
+ --outname clones_sample5000_seqMini10 --igphyml --asr 0.1 --nproc 10 --collapse --clean all --minseq 10`
+
+```
 
 Once the user selects the Change-O file in AIRR format, and the IgPhyML file (the fasta file with reconstructed intermediate sequences will be automatically selected since it has the same prefix name that the IgPhyML file), he will be prompted to select which clone id to process with AncesTree.
 
