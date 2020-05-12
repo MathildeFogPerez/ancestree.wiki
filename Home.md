@@ -113,7 +113,7 @@ BuildTrees.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab
 
 ```
 
-Once the user selects the Change-O file in AIRR format, and the IgPhyML file (the fasta file with reconstructed intermediate sequences will be automatically selected since it has the same prefix name that the IgPhyML file), he will be prompted to select which clone id to process with AncesTree.
+Once the user selects the Change-O file in AIRR format, and the IgPhyML file (the fasta file with reconstructed intermediate sequences will be automatically selected since it has the same prefix name than the IgPhyML file), he will be prompted to select which clone id to process with AncesTree.
 
 ![](https://github.com/MathildeFogPerez/ancestree/blob/master/images/snapshotIgPhyML_2.png)
 
@@ -131,7 +131,7 @@ If some comments are added, you can "Save tree" under "Menu".
 
 * To get the information about the mutations between each node, you have to click on the number of nucleotide mutations (the number of amino acid mutations is in brackets).
 
-    If the IMGT data related to your data set were loaded, AncesTree will show the mutations positions into the CDR/FR regions. For each region, the ratio R/S: number of non-silent mutations / number of silent mutations will be shown. Each mutation is either surrounded by a green color (silent mutation) or by a red color (non-silent mutation).
+    If the IMGT data related to your data set were loaded or if the tree is made from IgPhyML, AncesTree will show the mutations positions into the CDR/FR regions. For each region, the ratio R/S: number of non-silent mutations / number of silent mutations will be shown. Each mutation is either surrounded by a green color (silent mutation) or by a red color (non-silent mutation).
 Some mutations are highlighted in yellow; it means that these mutations' positions are shared elsewhere in the tree.
 
     When you click on a specific mutation (i.e.: position 72, T->C), AncesTree will show between which nodes the mutation occurs. In addition, it will display the amino acid position and the amino acid mutation related to it, see figure 6. AncesTree displays the Kabat numbering using [Abnum website](http://www.bioinf.org.uk/abs/abnum/). If no internet connection is available, AncesTree will display the absolut position of the amino acids.
