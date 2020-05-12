@@ -73,9 +73,9 @@ Change-O performs high throughput analyses of Ig sequences following alignment a
 
 AncesTree will take in input three files:
 
-**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data are processed using immcantation workflow. Raw reads are first processed (quality control, primer masking, barcodes ...) and then annotated using IMGT/HighV-QUEST(Alamyar, et al., 2010) or IgBlast (Ye, et al., 2013). Change-O will do a V(D)J reference alignment, cluster Ig sequences by clone and infer the germlines for each clone. Finally the file is converted into AIRR format.
+**- A change-O file** in [AIRR format](https://docs.airr-community.org/en/latest/datarep/rearrangements.html). Rep-seq data are processed using immcantation workflow. Raw reads are first processed (quality control, primer masking, barcodes ...) and then annotated using IMGT/HighV-QUEST (Alamyar, et al., 2010) or IgBlast (Ye, et al., 2013). Change-O will do a V(D)J reference alignment, cluster Ig sequences by clone and infer the germlines for each clone. Finally the file is converted into AIRR format.
 
-**- An IgPhyML file** that contains inferred trees from the clones processed in Change-O file, trees are stored in newick format. Of note, IgPhyML must be run with the **--asr option** in order to produce the fasta file with the reconstructed sequences.
+**- An IgPhyML file** that contains inferred trees from the clones processed in Change-O file (trees are stored in newick format). Of note, IgPhyML must be run with the **--asr option** in order to produce the fasta file with the reconstructed sequences.
 
 **- A fasta file with the reconstructed intermediate sequences**. This file contains the Branch Point (BP) sequences and the UCA of each clone id that was processed by IgPhyML.
 
@@ -105,9 +105,8 @@ CreateGermlines.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass.tab  --c
 #Convert tab file into AIRR format
 ConvertDb.py airr -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab
 
-#Run IgPhyML by subsampling the dataset (5000) and keep only clone with minimum 10 sequences,
-#after collapsing the identical sequences (--collapse). --asr 0.1 option will replace IUPAC code 
-#in the BP sequences with the most probable nucleotide (range from 0 to 1).
+#Run IgPhyML by subsampling the dataset (5000) and after collapsing the identical sequences (--collapse)
+#keep only clone with minimum 10 sequences. Do not forget '--asr 0.1' option.
 BuildTrees.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab --sample 5000 \
  --outname clones_sample5000_seqMini10 --igphyml --asr 0.1 --nproc 10 --collapse --clean all --minseq 10`
 
