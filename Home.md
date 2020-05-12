@@ -73,7 +73,11 @@ Change-O performs high throughput analyses of Ig sequences following alignment a
 
 Here an example of command lines with RepSeq data (heavy chain) coming from [SRX1651540](https://www.ncbi.nlm.nih.gov/sra/SRX1651540[accn]).
 After trimming reads (e.g. with trim_galore) and annotating the sequences using IMGT/HighV-QUEST (Alamyar, et al., 2010), the change-o command lines applied:
-`MakeDb.py imgt -i heavy_donor1.txz -s heavy_forIMGT.fasta --regions --scores
+```
+#The docker image of the development version of immcantation must be used to run IgPhyML with the --asr option
+docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
+
+MakeDb.py imgt -i heavy_donor1.txz -s heavy_forIMGT.fasta --regions --scores
 
 ParseDb.py select -d heavy_donor1_imgt_db-pass.tab -f FUNCTIONAL -u T
 
@@ -83,10 +87,9 @@ CreateGermlines.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass.tab  -g 
 
 ConvertDb.py airr -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab
 
-docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
-
 BuildTrees.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab --sample 5000 --outname clones_sample5000_seqMini10 --igphyml --asr 0.1 --nproc 10 --collapse --clean all --minseq 10`
 
+```
 
 AncesTree will take in input three files:
 
