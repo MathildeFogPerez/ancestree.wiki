@@ -58,7 +58,7 @@ This information can be found using [IMGT/V-QUEST](http://www.imgt.org/IMGT_vque
 ‘V-D-J-REGION nucleotide sequence in FASTA format’ in section 12, and the nucleotide end positions of each region (FR1, CDR1, FR2, CDR2, FR3 and CDR3) in section 13.
 
 
-Some examples of input data can be found in the 'AncesTree_input_files' folder (cf Examples.zip).
+Some examples of input data can be found in the 'AncesTree_input_files' folder.
 
  * **Create new tree with IgPhyML**
 
