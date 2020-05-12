@@ -14,15 +14,12 @@ AncesTree is distributed as a cross-platform jar file. It can be run under Windo
 The application works with Java 12 or later. The common way to run AncesTree on any platform is a direct execution from the jar. In this case, the command line is the following:
 
 ```
-#!bash
-
 java -jar AncesTree.jar
 ```
 
 
 If you are a Windows user, you must give the full path to the java command
 ```
-#!bash
 C:\PathWhereJavaJDKisInstalled\Jdk12-0-2\bin\java -jar AncesTree.jar
 ```
 
