@@ -83,7 +83,8 @@ Here an example of command lines with RepSeq data (heavy chain) coming from [SRX
 After trimming reads (e.g. with trim_galore) and annotating the sequences using IMGT/HighV-QUEST, change-o can be run as following:
 
 ```
-#The docker image of the development version of immcantation must be used to run IgPhyML with the --asr option
+#The docker image of the development version of immcantation must be used to run IgPhyML with
+# the --asr option
 docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
 
 #Sequences were annotated with IMGT, IgBlast can be used instead.
