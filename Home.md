@@ -87,7 +87,7 @@ After trimming reads (e.g. with trim_galore) and annotating the sequences using 
 # the --asr option
 docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
 
-#Sequences were annotated with IMGT, IgBlast can be used instead.
+#Sequences were annotated with IMGT/HighV-QUEST (IgBlast can also be used).
 MakeDb.py imgt -i heavy_donor1.txz -s heavy_forIMGT.fasta --extended
 
 #Keep only productive sequences
