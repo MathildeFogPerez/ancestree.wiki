@@ -23,7 +23,7 @@ If you are a Windows user, you must give the full path to the java command
 C:\PathWhereJavaJDKisInstalled\Jdk12-0-2\bin\java -jar AncesTree.jar
 ```
 
-Installation will generate an 'output' folder, and AncesTree will create a sub-folder with the name of the tree analysis.
+Installation will generate an 'output' folder, and AncesTree will create a sub-folder with the name of the tree analysis (dnaml output file name or IgPhyML file with clone id).
 Inside this folder you will find the XML file corresponding to the newly created tree.
 
 
