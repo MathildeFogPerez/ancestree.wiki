@@ -80,6 +80,7 @@ Here is an example of command lines with RepSeq data (heavy chain) coming from [
 After trimming the reads (e.g. with trim_galore) and annotating the sequences using IMGT/HighV-QUEST, Change-O can be run as following:
 
 ```
+#changeo version 1.0.0 (AIRR format is the default format)
 #The docker image of the development version of immcantation must be used to run IgPhyML with
 # the --asr option
 docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
@@ -88,23 +89,20 @@ docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel b
 MakeDb.py imgt -i heavy_donor1.txz -s heavy_forIMGT.fasta --extended
 
 #Keep only productive sequences
-ParseDb.py select -d heavy_donor1_imgt_db-pass.tab -f productive -u T
+ParseDb.py select -d heavy_donor1_db-pass.tsv -f productive -u T
 
 #Cluster sequences by clone
-DefineClones.py -d heavy_donor1_imgt_db-pass_parse-select.tab --act set --model ham --norm len --dist 0.15
+DefineClones.py -d heavy_donor1_db-pass_parse-select.tsv --act set --model ham --norm len --dist 0.15
 
 #Create germline for each clone
-CreateGermlines.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass.tab  --cloned -g dmask -r\
+CreateGermlines.py -d heavy_donor1_db-pass_parse-select_clone-pass.tsv  --cloned -g dmask -r\
 /data/imgt/imgt_gapped_ref/human/IMGT_Human_IGV.fasta \
 /data/imgt/imgt_gapped_ref/human/IMGT_Human_IGD.fasta \
 /data/imgt/imgt_gapped_ref/human/IMGT_Human_IGJ.fasta
 
-#Convert tab file into AIRR format
-ConvertDb.py airr -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab
-
 #Run IgPhyML by subsampling the dataset (5000) and after collapsing the identical sequences (--collapse)
 #keep only clone with minimum 10 sequences. Do not forget '--asr 0.1' option.
-BuildTrees.py -d heavy_donor1_imgt_db-pass_parse-select_clone-pass_germ-pass.tab --sample 5000 \
+BuildTrees.py -d heavy_donor1_db-pass_parse-select_clone-pass_germ-pass.tsv --sample 5000 \
  --outname clones_sample5000_seqMini10 --igphyml --asr 0.1 --nproc 10 --collapse --clean all --minseq 10`
 
 ```
