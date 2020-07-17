@@ -14,7 +14,7 @@ AncesTree is distributed as a cross-platform jar file. It can be run under Windo
 The application works with Java 12 or later. The common way to run AncesTree on any platform is a direct execution from the jar. In this case, the command line is the following:
 
 ```
-java -jar AncesTree.jar
+java -jar AncesTree_v0.1.0.jar
 ```
 
 
@@ -81,9 +81,8 @@ After trimming the reads (e.g. with trim_galore) and annotating the sequences us
 
 ```
 #changeo version 1.0.0 (AIRR format is the default format)
-#The docker image of the development version of immcantation must be used to run IgPhyML with
-# the --asr option
-docker run -it --workdir /data -v $(pwd):/data:z kleinstein/immcantation:devel bash
+docker pull immcantation/suite:4.0.0
+docker run -it --workdir /data -v $(pwd):/data:z immcantation/suite:4.0.0 bash
 
 #Sequences were annotated with IMGT/HighV-QUEST (IgBlast can also be used).
 MakeDb.py imgt -i heavy_donor1.txz -s heavy_forIMGT.fasta --extended
