@@ -9,8 +9,7 @@ AncesTree is a Graphic User Interface (GUI) that displays immunoglobulin lineage
 
 **1. AncesTree installation**
 
-AncesTree is distributed as a cross-platform jar file. It can be run under Windows, Mac or Linux operating system. Download AncesTree.jar and save it on your computer.
-
+AncesTree is distributed as a cross-platform jar file. It can be run under Windows, Mac or Linux operating system. Download AncesTree_v0.1.0.jar file from [release page](https://github.com/MathildeFogPerez/ancestree/releases) and save it on your computer. 
 The application works with Java 12 or later. The common way to run AncesTree on any platform is a direct execution from the jar. In this case, the command line is the following:
 
 ```
